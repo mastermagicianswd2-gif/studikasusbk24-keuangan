@@ -75,6 +75,27 @@
       font-size: 0.75rem;
       font-weight: 600;
     }
+
+    /* Animasi loading pada tombol yang sedang memproses permintaan ke server */
+    @keyframes btnSpin { to { transform: rotate(360deg); } }
+    button.btn-loading {
+      pointer-events: none;
+      cursor: progress;
+      opacity: 0.8;
+    }
+    button.btn-loading::after {
+      content: '';
+      flex-shrink: 0;
+      display: inline-block;
+      width: 0.9em;
+      height: 0.9em;
+      margin-left: 0.5em;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 9999px;
+      vertical-align: -0.12em;
+      animation: btnSpin 0.6s linear infinite;
+    }
   </style>
 </head>
 <body class="bg-brand-cream text-stone-800 dark:bg-brand-darkBg dark:text-stone-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
@@ -2159,6 +2180,38 @@
       </div>
     </div>
   </div>
+
+  <!-- ================= ANIMASI LOADING TOMBOL ================= -->
+  <script>
+    // Setiap tombol yang diklik dan memicu permintaan ke server menampilkan spinner sampai
+    // seluruh permintaannya selesai (berhasil maupun gagal). Juga mencegah klik ganda.
+    (function () {
+      const fetchAsli = window.fetch.bind(window);
+      let klik = { el: null, t: 0 };
+
+      document.addEventListener('click', function (e) {
+        const b = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (b && !b.disabled) klik = { el: b, t: Date.now() };
+      }, true);
+
+      function atur(btn, delta) {
+        btn.__loadN = Math.max(0, (btn.__loadN || 0) + delta);
+        btn.classList.toggle('btn-loading', btn.__loadN > 0);
+        if (btn.__loadN > 0) btn.setAttribute('aria-busy', 'true'); else btn.removeAttribute('aria-busy');
+      }
+
+      window.fetch = function (input, init) {
+        const url = typeof input === 'string' ? input : ((input && input.url) || '');
+        // Penyegaran otomatis berkala di latar belakang tidak dianggap klik tombol
+        const latar = /action=getPublicDashboard/.test(url) && !/fresh=1/.test(url);
+        const btn = (!latar && klik.el && (Date.now() - klik.t) < 700 && document.body.contains(klik.el)) ? klik.el : null;
+        if (btn) atur(btn, 1);
+        const p = fetchAsli(input, init);
+        if (btn) p.then(function () { atur(btn, -1); }, function () { atur(btn, -1); });
+        return p;
+      };
+    })();
+  </script>
 
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>

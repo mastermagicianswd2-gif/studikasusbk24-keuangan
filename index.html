@@ -75,27 +75,6 @@
       font-size: 0.75rem;
       font-weight: 600;
     }
-
-    /* Animasi loading pada tombol yang sedang memproses permintaan ke server */
-    @keyframes btnSpin { to { transform: rotate(360deg); } }
-    button.btn-loading {
-      pointer-events: none;
-      cursor: progress;
-      opacity: 0.8;
-    }
-    button.btn-loading::after {
-      content: '';
-      flex-shrink: 0;
-      display: inline-block;
-      width: 0.9em;
-      height: 0.9em;
-      margin-left: 0.5em;
-      border: 2px solid currentColor;
-      border-right-color: transparent;
-      border-radius: 9999px;
-      vertical-align: -0.12em;
-      animation: btnSpin 0.6s linear infinite;
-    }
   </style>
 </head>
 <body class="bg-brand-cream text-stone-800 dark:bg-brand-darkBg dark:text-stone-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
@@ -187,8 +166,8 @@
         <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
       </div>
 
-      <!-- 4 Kartu Ringkasan Saldo -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- 3 Kartu Ringkasan Saldo -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="p-5 rounded-2xl bg-white dark:bg-brand-darkCard border border-brand-creamDark dark:border-brand-darkBorder shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Sisa Saldo Kas Riil</span>
@@ -223,19 +202,6 @@
           <div class="mt-3">
             <div id="cardTotalPengeluaran" class="text-2xl sm:text-3xl font-extrabold text-rose-700 dark:text-rose-400">Memuat...</div>
             <p class="text-xs text-stone-500 mt-1">Realisasi belanja yang memiliki nota sah</p>
-          </div>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-white dark:bg-brand-darkCard border border-brand-creamDark dark:border-brand-darkBorder shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Sisa Dana Setelah Dipagukan</span>
-            <div class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
-            </div>
-          </div>
-          <div class="mt-3">
-            <div id="cardSisaSetelahPagu" class="text-2xl sm:text-3xl font-extrabold text-amber-700 dark:text-amber-400">Memuat...</div>
-            <p class="text-xs text-stone-500 mt-1">Total Dana Masuk dikurangi pagu yang sudah dialokasikan ke divisi</p>
           </div>
         </div>
       </div>
@@ -849,8 +815,7 @@
           <div class="flex items-center justify-between mb-4">
             <div>
               <h3 class="font-bold text-stone-900 dark:text-white text-base">Antrean Persetujuan Kebutuhan Dana Divisi</h3>
-              <p class="text-xs text-stone-500">RAB yang disetujui otomatis masuk ke sini. Kirim konfirmasi WA agar divisi melengkapi metode penyaluran (Transfer / Cash), lalu setujui untuk menetapkan pagu dan menyalurkan dana.</p>
-              <button onclick="sinkronAntreanRab()" class="mt-2 px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-brand-creamDark text-brand-caramel font-semibold text-[11px] transition" title="Masukkan RAB berstatus Disetujui yang belum ada di antrean (mis. RAB lama)">📥 Tarik RAB Disetujui ke Antrean</button>
+              <p class="text-xs text-stone-500">Tinjau, setujui dengan instruksi pencairan, atau tolak permohonan dana disertai catatan revisi.</p>
             </div>
             <button onclick="muatDataPengajuanAdmin(true)" class="p-1.5 rounded-xl border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 transition" title="Refresh Data Pengajuan">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
@@ -1755,7 +1720,6 @@
         <div>
           <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">Nominal yang Diajukan (Rp) *</label>
           <input type="number" id="editAjuNominal" required min="1000" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 focus:ring-2 focus:ring-brand-caramel outline-none">
-          <p id="editAjuNominalCatatan" class="hidden text-[11px] text-amber-600 dark:text-amber-400 mt-1">Nominal mengikuti total RAB yang disetujui dan tidak dapat diubah di sini.</p>
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">Rincian Barang / Spesifikasi & Estimasi Jumlah</label>
@@ -1764,8 +1728,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">Jenis Permohonan Dana *</label>
-          <select id="editAjuJenis" required onchange="toggleFormTransfer('editAju')" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 focus:ring-2 focus:ring-brand-caramel outline-none">
-            <option value="" disabled>— Pilih metode penyaluran —</option>
+          <select id="editAjuJenis" onchange="toggleFormTransfer('editAju')" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 focus:ring-2 focus:ring-brand-caramel outline-none">
             <option value="Cash">Cash (Tunai)</option>
             <option value="Transfer">Transfer (Bank / E-Wallet)</option>
           </select>
@@ -2181,38 +2144,6 @@
     </div>
   </div>
 
-  <!-- ================= ANIMASI LOADING TOMBOL ================= -->
-  <script>
-    // Setiap tombol yang diklik dan memicu permintaan ke server menampilkan spinner sampai
-    // seluruh permintaannya selesai (berhasil maupun gagal). Juga mencegah klik ganda.
-    (function () {
-      const fetchAsli = window.fetch.bind(window);
-      let klik = { el: null, t: 0 };
-
-      document.addEventListener('click', function (e) {
-        const b = e.target && e.target.closest ? e.target.closest('button') : null;
-        if (b && !b.disabled) klik = { el: b, t: Date.now() };
-      }, true);
-
-      function atur(btn, delta) {
-        btn.__loadN = Math.max(0, (btn.__loadN || 0) + delta);
-        btn.classList.toggle('btn-loading', btn.__loadN > 0);
-        if (btn.__loadN > 0) btn.setAttribute('aria-busy', 'true'); else btn.removeAttribute('aria-busy');
-      }
-
-      window.fetch = function (input, init) {
-        const url = typeof input === 'string' ? input : ((input && input.url) || '');
-        // Penyegaran otomatis berkala di latar belakang tidak dianggap klik tombol
-        const latar = /action=getPublicDashboard/.test(url) && !/fresh=1/.test(url);
-        const btn = (!latar && klik.el && (Date.now() - klik.t) < 700 && document.body.contains(klik.el)) ? klik.el : null;
-        if (btn) atur(btn, 1);
-        const p = fetchAsli(input, init);
-        if (btn) p.then(function () { atur(btn, -1); }, function () { atur(btn, -1); });
-        return p;
-      };
-    })();
-  </script>
-
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
     // =========================================================================
@@ -2600,18 +2531,6 @@
             document.getElementById('cardTotalPemasukan').innerText = formatRupiah(res.totalPemasukan);
             document.getElementById('cardTotalPengeluaran').innerText = formatRupiah(res.totalPengeluaran);
 
-            // Sisa dana setelah dipagukan = Total Dana Masuk - Total Pagu divisi (cadangan hitung bila cache lama belum memuat nilainya)
-            const sisaSetelahPagu = (res.sisaSetelahPagu !== undefined && res.sisaSetelahPagu !== null)
-              ? Number(res.sisaSetelahPagu)
-              : (Number(res.totalPemasukan) || 0) - (Number(res.totalPaguRAB) || 0);
-            const elSisaPagu = document.getElementById('cardSisaSetelahPagu');
-            if (elSisaPagu) {
-              elSisaPagu.innerText = formatRupiah(sisaSetelahPagu);
-              elSisaPagu.className = 'text-2xl sm:text-3xl font-extrabold ' + (sisaSetelahPagu < 0
-                ? 'text-rose-700 dark:text-rose-400'
-                : 'text-amber-700 dark:text-amber-400');
-            }
-
             const kasDivisiEl = document.getElementById('divisiKasTersedia');
             if (kasDivisiEl) kasDivisiEl.innerText = formatRupiah(res.sisaSaldoKas);
 
@@ -2893,13 +2812,10 @@
             : `<span class="text-[11px] italic text-stone-400">Belum diunggah</span>`;
         }
 
-        // Edit/Hapus hanya selama masih Menunggu tanggapan Bendahara.
-        // Pengajuan dari RAB disetujui: divisi melengkapi data penyaluran (tidak dapat menghapus).
-        const dariRab = !!item.ID_RAB_Divisi;
-        const perluDilengkapi = dariRab && !metodeSudahLengkap(item);
+        // Edit/Hapus hanya selama masih Menunggu tanggapan Bendahara
         const aksi = item.Status === 'Menunggu'
-          ? `<button onclick="bukaModalEditPengajuan('${item.ID_Pengajuan}')" class="px-2 py-1 rounded ${perluDilengkapi ? 'bg-amber-500 text-white hover:bg-amber-600' : 'bg-stone-100 dark:bg-stone-800 hover:bg-brand-creamDark text-brand-caramel'} font-semibold text-xs transition mr-1">${perluDilengkapi ? 'Lengkapi Data' : 'Edit'}</button>
-             ${dariRab ? '' : `<button onclick="konfirmasiHapusPengajuan('${item.ID_Pengajuan}')" class="px-2 py-1 rounded bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-600 font-semibold text-xs transition">Hapus</button>`}`
+          ? `<button onclick="bukaModalEditPengajuan('${item.ID_Pengajuan}')" class="px-2 py-1 rounded bg-stone-100 dark:bg-stone-800 hover:bg-brand-creamDark text-brand-caramel font-semibold text-xs transition mr-1">Edit</button>
+             <button onclick="konfirmasiHapusPengajuan('${item.ID_Pengajuan}')" class="px-2 py-1 rounded bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-600 font-semibold text-xs transition">Hapus</button>`
           : `<span class="text-xs text-stone-400 italic" title="Pengajuan yang sudah ditanggapi Bendahara tidak dapat diubah">Terkunci</span>`;
 
         return `
@@ -2908,9 +2824,7 @@
             <td class="py-2.5 px-3 text-stone-600 dark:text-stone-300 whitespace-nowrap">${item.Tanggal_Ajuan}</td>
             <td class="py-2.5 px-3 text-stone-800 dark:text-stone-100">
               <div class="font-semibold">${escapeHTML(item.Nama_Kebutuhan)}</div>
-              ${htmlInfoRabAntrean(item)}
               ${htmlInfoPencairan(item)}
-              ${(item.Status === 'Menunggu' && item.ID_RAB_Divisi && !metodeSudahLengkap(item)) ? `<div class="text-[11px] text-amber-700 dark:text-amber-400 mt-1">Mohon lengkapi metode penyaluran (Transfer / Cash) dan rekening agar dana dapat disalurkan.</div>` : ''}
             </td>
             <td class="py-2.5 px-3 text-right font-bold text-stone-900 dark:text-white">${formatRupiah(item.Nominal_Ajuan_Rp)}</td>
             <td class="py-2.5 px-3 text-center">${badge}${infoPagu}</td>
@@ -3537,23 +3451,14 @@
         }
 
         const btnHapus = `<button onclick="konfirmasiHapusPengajuan('${item.ID_Pengajuan}')" class="px-2 py-1 rounded bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-600 font-semibold text-xs transition">Hapus</button>`;
-        const dariRab = !!item.ID_RAB_Divisi;
-        const siapDisetujui = !dariRab || metodeSudahLengkap(item);
 
         let aksiBtn;
         if (item.Status === 'Menunggu') {
-          // Pengajuan dari RAB baru dapat disetujui setelah metode penyaluran terisi
-          const btnSetuju = siapDisetujui
-            ? `<button onclick="bukaModalRespon('${item.ID_Pengajuan}', 'Disetujui', '${escapeHTML(item.Nama_Kebutuhan)}', ${item.Nominal_Ajuan_Rp})" class="px-2 py-1 rounded bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700 transition">Setujui</button>`
-            : `<button onclick="tampilkanToast('Lengkapi metode penyaluran dahulu: kirim Konfirmasi WA ke divisi atau klik Edit Data.', 'info')" title="Metode penyaluran belum dipilih" class="px-2 py-1 rounded bg-stone-200 dark:bg-stone-700 text-stone-500 dark:text-stone-400 font-semibold text-xs cursor-not-allowed">Setujui</button>`;
-          const btnKonfirmasi = dariRab
-            ? `<button onclick="buatNotifKonfirmasiPengajuan('${item.ID_Pengajuan}')" title="Kirim konfirmasi ke grup WA divisi agar melengkapi metode penyaluran" class="px-2 py-1 rounded bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-400 font-semibold text-xs transition">📲 Konfirmasi WA</button>`
-            : '';
           aksiBtn = `
             <div class="flex flex-wrap items-center justify-center gap-1.5">
-              ${btnKonfirmasi}
-              <button onclick="bukaModalEditPengajuan('${item.ID_Pengajuan}')" class="${CLS_BTN_EDIT}">Edit Data</button>
-              ${btnSetuju}
+              <button onclick="bukaModalRespon('${item.ID_Pengajuan}', 'Disetujui', '${escapeHTML(item.Nama_Kebutuhan)}', ${item.Nominal_Ajuan_Rp})" class="px-2 py-1 rounded bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700 transition">
+                Setujui
+              </button>
               <button onclick="bukaModalRespon('${item.ID_Pengajuan}', 'Ditolak', '${escapeHTML(item.Nama_Kebutuhan)}', ${item.Nominal_Ajuan_Rp})" class="px-2 py-1 rounded bg-rose-600 text-white font-semibold text-xs hover:bg-rose-700 transition">
                 Tolak
               </button>
@@ -3583,7 +3488,6 @@
             <td class="py-2.5 px-3 text-stone-700 dark:text-stone-300">
               <div class="font-medium">${escapeHTML(item.Nama_Kebutuhan)}</div>
               <div class="text-[11px] text-stone-400">${escapeHTML(item.Rincian || '')}</div>
-              ${htmlInfoRabAntrean(item)}
               ${htmlInfoPencairan(item)}
               ${(item.Status === 'Disetujui' && item.Link_Bukti_Penyaluran) ? `<a href="${item.Link_Bukti_Penyaluran}" target="_blank" rel="noopener" class="text-[11px] font-semibold text-brand-caramel hover:underline">📎 Bukti penyaluran dana</a>` : ''}
             </td>
@@ -4450,25 +4354,18 @@
     // ---------- Pengajuan Dana: Edit (Divisi) ----------
 
     function bukaModalEditPengajuan(id) {
-      // Bendahara mengedit dari antrean admin; divisi dari daftar pengajuan divisinya
-      const sumber = (STATE.session && STATE.session.user.peran === 'Admin') ? STATE.pengajuanAdminCache : STATE.pengajuanDivisiCache;
-      const item = (sumber || []).find(x => x.ID_Pengajuan === id);
+      const item = STATE.pengajuanDivisiCache.find(x => x.ID_Pengajuan === id);
       if (!item) return;
-      const dariRab = !!item.ID_RAB_Divisi;
       document.getElementById('editAjuId').value = id;
       document.getElementById('editAjuNama').value = item.Nama_Kebutuhan || '';
       document.getElementById('editAjuNominal').value = Number(item.Nominal_Ajuan_Rp) || 0;
-      document.getElementById('editAjuNominal').readOnly = dariRab;
-      document.getElementById('editAjuNominal').classList.toggle('opacity-60', dariRab);
-      document.getElementById('editAjuNominalCatatan').classList.toggle('hidden', !dariRab);
       document.getElementById('editAjuRincian').value = (item.Rincian && item.Rincian !== '-') ? item.Rincian : '';
-      const jenis = item.Jenis_Pencairan;
-      document.getElementById('editAjuJenis').value = (jenis === 'Transfer' || jenis === 'Cash') ? jenis : (dariRab ? '' : 'Cash');
+      document.getElementById('editAjuJenis').value = item.Jenis_Pencairan === 'Transfer' ? 'Transfer' : 'Cash';
       document.getElementById('editAjuBank').value = item.Bank_EWallet || '';
       document.getElementById('editAjuPemilik').value = item.Nama_Pemilik || '';
       document.getElementById('editAjuNoRek').value = item.No_Rekening || '';
       toggleFormTransfer('editAju');
-      document.getElementById('modalEditPengajuanSubjudul').innerText = `Kode: ${id}` + (dariRab ? ` • dari RAB ${item.ID_RAB_Divisi}` : '');
+      document.getElementById('modalEditPengajuanSubjudul').innerText = `Kode: ${id}`;
       document.getElementById('modalEditPengajuan').classList.remove('hidden');
     }
 
@@ -4497,11 +4394,7 @@
         if (res.success) {
           tampilkanToast(res.message, 'success');
           tutupModalEditPengajuan();
-          if (STATE.session.user.peran === 'Admin') {
-            muatDataPengajuanAdmin();
-          } else {
-            muatDataDivisi();
-          }
+          muatDataDivisi();
         } else {
           tampilkanToast(res.error || 'Gagal memperbarui pengajuan.', 'error');
         }
@@ -4932,38 +4825,12 @@
       if (item.Jenis_Pencairan === 'Cash') {
         return `<div class="text-[11px] text-stone-400 mt-0.5">💵 Cash (tunai)</div>`;
       }
-      if (item.ID_RAB_Divisi) {
-        return `<div class="text-[11px] text-amber-600 dark:text-amber-400 mt-0.5">⏳ Metode penyaluran belum dipilih</div>`;
-      }
       return '';
-    }
-
-    // Penanda asal RAB + status konfirmasi pada antrean persetujuan dana
-    function metodeSudahLengkap(item) {
-      return item.Jenis_Pencairan === 'Cash' || item.Jenis_Pencairan === 'Transfer';
-    }
-
-    function htmlInfoRabAntrean(item) {
-      if (!item.ID_RAB_Divisi) return '';
-      let status = '';
-      if (item.Status === 'Menunggu') {
-        if (metodeSudahLengkap(item)) {
-          status = `<span class="badge-soft bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-400">Data penyaluran lengkap</span>`;
-        } else if (item.Status_Konfirmasi === 'Menunggu Dilengkapi') {
-          status = `<span class="badge-soft bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-400">Menunggu divisi melengkapi</span>`;
-        } else {
-          status = `<span class="badge-soft bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-200">Belum dikonfirmasi</span>`;
-        }
-      }
-      return `<div class="text-[11px] text-brand-caramel font-semibold mt-0.5">📑 Dari RAB ${escapeHTML(item.ID_RAB_Divisi)}</div>${status ? `<div class="mt-1">${status}</div>` : ''}`;
     }
 
     function teksInfoPencairan(item) {
       if (item.Jenis_Pencairan === 'Transfer') {
         return `Pencairan: Transfer ke ${item.Bank_EWallet} • a.n. ${item.Nama_Pemilik} • ${item.No_Rekening}`;
-      }
-      if (!item.Jenis_Pencairan && item.ID_RAB_Divisi) {
-        return 'Pencairan: metode belum dipilih';
       }
       return 'Pencairan: Cash (tunai)';
     }
@@ -6196,36 +6063,6 @@
           tanganiNotifBaru(res.notif, true);
         } else {
           tampilkanToast(res.error || 'Gagal menyiapkan notifikasi.', 'error');
-        }
-      } catch (err) {
-        tampilkanToast('Gangguan komunikasi: ' + err.message, 'error');
-      }
-    }
-
-    // Konfirmasi via WA: minta divisi melengkapi metode penyaluran, rekening & keperluan
-    async function buatNotifKonfirmasiPengajuan(idPengajuan) {
-      try {
-        const res = await panggilApiPost({ action: 'buatNotifKonfirmasiPengajuan', idPengajuan: idPengajuan });
-        if (res.success && res.notif) {
-          tanganiNotifBaru(res.notif, true);
-          muatDataPengajuanAdmin();
-        } else {
-          tampilkanToast(res.error || 'Gagal menyiapkan notifikasi konfirmasi.', 'error');
-        }
-      } catch (err) {
-        tampilkanToast('Gangguan komunikasi: ' + err.message, 'error');
-      }
-    }
-
-    // Tarik RAB berstatus Disetujui yang belum ada di antrean persetujuan dana
-    async function sinkronAntreanRab() {
-      try {
-        const res = await panggilApiPost({ action: 'sinkronAntreanRab' });
-        if (res.success) {
-          tampilkanToast(res.message, 'success');
-          muatDataPengajuanAdmin();
-        } else {
-          tampilkanToast(res.error || 'Gagal menarik RAB ke antrean.', 'error');
         }
       } catch (err) {
         tampilkanToast('Gangguan komunikasi: ' + err.message, 'error');
